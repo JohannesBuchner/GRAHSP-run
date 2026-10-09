@@ -68,13 +68,14 @@ Currently, GRAHSP and CIGALE cannot be installed alongside each other.
 * matplotlib
 * scipy
 * astropy
-* sqlalchemy
+* sqlalchemy<2
 * configobj
+* setuptools
 * h5py
 
 For example::
 
-	conda install -c conda-forge ultranest tqdm joblib numba h5py sqlalchemy matplotlib configobj astropy
+	conda install -c conda-forge ultranest tqdm joblib numba h5py "sqlalchemy<2" setuptools matplotlib configobj astropy
 	pip3 install getdist
 
 You need about 4 GB of free space in your python site-package directories 
