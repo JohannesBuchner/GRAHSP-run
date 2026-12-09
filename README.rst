@@ -210,7 +210,12 @@ This can be enabled by setting the following environment variables:
   It is 'forkserver' by default, alternatives are 'spawn' and 'fork'.
   If set to 'joblib', joblib is used for parallelisation: https://joblib.readthedocs.io/en/latest/parallel.html::
 
-	# run with many cores
+	export MP_METHOD=forkserver  # <-- default
+	export MP_METHOD=spawn
+	export MP_METHOD=fork
+	export MP_METHOD=joblib      # <-- worth trying
+
+	# then run with many cores
 	python3 ~/workspace/Storage/jbuchner/persistent/GRAHSP/sampler/dualsampler.py analyse --cores=40 --plot --randomize
 
 * CACHE_MAX (default: 10000, suitable for laptops): How many SEDs to cache. Try to increase this. 
