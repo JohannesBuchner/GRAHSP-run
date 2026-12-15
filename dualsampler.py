@@ -294,6 +294,7 @@ with_attenuation_model_uncertainty = statistics_config.get('attenuation_model_un
 with_Ly_break_uncertainty = statistics_config.get('Ly_break_uncertainty', 'false').lower() == 'true'
 variability_uncertainty = statistics_config.get('variability_uncertainty', 'true').lower() == 'true'
 systematics_width = float(statistics_config.get('systematics_width', '0.01'))
+systematic_deviation = float(statistics_config.get('systematic_deviation', '0.1'))
 
 gbl_warehouse = SedWarehouse(store_depth=cache_depth, reusable=('activategtorus', 'activatepl', 'activatebol', 'biattenuation'))
 
@@ -392,6 +393,7 @@ print(" model uncertainty: ")
 print("    white: exponential, scale=%s" % systematics_width)
 print("    attenuation: %s" % with_attenuation_model_uncertainty)
 print("    variability: %s" % variability_uncertainty)
+print(" observation systematic error: %s" % systematic_deviation)
 print()
 print("Cosmology:", cosmology)
 print()
@@ -1770,7 +1772,7 @@ def main():
         # none is provided and by adding the systematic deviation.
         obs_table = complete_obs_table(read_table(data_file), column_list,
                                        filters, TOLERANCE, lim_flag, 
-                                       systematic_deviation=0.1)
+                                       systematic_deviation=systematic_deviation)
 
         # pick observations to analyse in this process
         obs_table_here = obs_table[args.offset::args.every]
